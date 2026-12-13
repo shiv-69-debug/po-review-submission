@@ -5,7 +5,9 @@
 - **0:00–0:30:** Explain the repetitive PO-to-Excel task, why five fields are enough for this pilot, and why processing stays on one machine.
 - **0:30–1:35:** Upload a synthetic PO, show the original and editable draft, verify the buyer and final payable total, then approve. Show an unapproved draft does not appear in the register export.
 - **1:35–2:25:** Export once and open the CSV in Excel. Show the weekly panel with a measured batch and explain the manual baseline. Report 29.7% less time across the two timed batches, not a production guarantee.
-- **2:25–3:00:** Cover the scan fallback, a buyer/supplier error found in testing, and the one-week pilot. Record and add the final shareable video link before submission.
+- **2:25–3:00:** Cover the scan fallback, a buyer/supplier error found in testing, and the one-week pilot.
+
+[Three-minute narrated walkthrough (MP4)](https://github.com/shiv-69-debug/po-review-submission/releases/download/demo-v1/PO-Review-Demo.mp4)
 
 ## One-week pilot
 
