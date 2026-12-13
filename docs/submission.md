@@ -1,11 +1,12 @@
 # Demo, pilot and communication drafts
 
-## Three-minute demo outline
+## Demo timestamps
 
-- **0:00–0:30:** Explain the repetitive PO-to-Excel task, why five fields are enough for this pilot, and why processing stays on one machine.
-- **0:30–1:35:** Upload a synthetic PO, show the original and editable draft, verify the buyer and final payable total, then approve. Show an unapproved draft does not appear in the register export.
-- **1:35–2:25:** Export once and open the CSV in Excel. Show the weekly panel with a measured batch and explain the manual baseline. Report 29.7% less time across the two timed batches, not a production guarantee.
-- **2:25–3:00:** Cover the scan fallback, a buyer/supplier error found in testing, and the one-week pilot.
+- **0:00:** Upload a synthetic PO and start the local AI draft.
+- **0:16:** Check the buyer and payable amount against the PDF; show that the draft is absent from the CSV.
+- **0:35:** Approve the row and preview the fresh CSV in the browser.
+- **0:50:** Log a timed batch, explain the manual baseline, and report the measured 29.7% time reduction across two batches.
+- **1:19:** Explain the scan fallback, the buyer/supplier error, and the one-week pilot.
 
 [Narrated browser recording (1:40, MP4)](https://github.com/shiv-69-debug/po-review-submission/releases/download/demo-v2/PO-Review-Live-Demo.mp4). The model wait is shortened in the edit.
 

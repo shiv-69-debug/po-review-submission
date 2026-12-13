@@ -28,7 +28,7 @@ I checked `PO-D2-731` in a browser: it was missing from the CSV before I approve
 
 ## 4. Demo
 
-**[Watch or download the narrated app demo (1:40, MP4)](https://github.com/shiv-69-debug/po-review-submission/releases/download/demo-v2/PO-Review-Live-Demo.mp4).** The recording shows the real browser workflow, including local drafting, the CSV before and after approval, and a timed batch entered in the weekly panel. The CSV is previewed in the browser and opens in Excel. The [outline and 60-second script](docs/submission.md) are also available.
+**[Watch or download the narrated app demo (1:40, MP4)](https://github.com/shiv-69-debug/po-review-submission/releases/download/demo-v2/PO-Review-Live-Demo.mp4).** The recording shows the real browser workflow, including local drafting, the CSV before and after approval, and a timed batch entered in the weekly panel. The CSV is previewed in the browser and opens in Excel. See the [demo timestamps](docs/submission.md#demo-timestamps) and the [60-second script](docs/submission.md#60-second-customer-demo-script).
 
 ## 5. Reaching users
 

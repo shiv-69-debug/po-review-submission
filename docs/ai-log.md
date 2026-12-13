@@ -1,6 +1,6 @@
 # AI log
 
-I used **OpenCode on a paid plan** for development assistance and **Ollama with `qwen3.5:4b`** for optional local PO drafting in the app. OpenCode helped implement and revise the upload and review screens, PDF preview, local model integration, approval register, CSV export and weekly panel. It also helped prepare test PDFs and draft project notes. The Ollama model runs locally; it is separate from the development assistant.
+I used **an OpenAI GPT model through OpenCode on a paid plan** for development assistance. It helped me build the upload and review screens, PDF preview, local model integration, approval register, CSV export, and weekly panel. It also helped prepare sample PDFs and draft project notes. Separately, the app uses **Ollama with `qwen3.5:4b`** to draft purchase-order fields locally.
 
 ## Requests I made
 
