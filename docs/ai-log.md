@@ -1,18 +1,22 @@
 # AI log
 
-I used **OpenCode** for development help and **Ollama with `qwen3.5:4b`** for local drafting in the app. OpenCode generated and edited code for the upload and review screens, PDF preview, model integration, approval register, CSV export and weekly panel. It also helped prepare test PDFs and draft the notes. I have not verified the plan used for development AI access.
+I used **OpenCode on a paid plan** for development assistance and **Ollama with `qwen3.5:4b`** for optional local PO drafting in the app. OpenCode helped implement and revise the upload and review screens, PDF preview, local model integration, approval register, CSV export and weekly panel. It also helped prepare test PDFs and draft project notes. The Ollama model runs locally; it is separate from the development assistant.
 
 ## Requests I made
 
-- Use my screen recording as the reference for the upload page, then make the review page match it.
-- Store the reviewed fields and original PDF only on approval. Keep drafts out of the CSV and update the same row when the same PDF is approved again.
-- Draft the five values from PDF text using the model already installed on my laptop. Leave unclear fields blank for review.
-- Show estimated weekly hours saved using the stopwatch results and a manual benchmark.
+- I chose the purchase-order workflow, guided the design, ran the tests, and timed both manual entry and the full app workflow myself. I asked for help implementing that workflow and making the review and approval steps clear.
+- “Store the reviewed fields and original PDF only on approval. Keep drafts out of the CSV and update the same row when the same PDF is approved again.”
+- “Draft the five values from PDF text using the model already installed on my laptop. Leave unclear fields blank for review.”
+- “Show estimated weekly hours saved using the stopwatch results and a manual benchmark.”
+- “Make the weekly report visible below the register, and fix the landing page so I can scroll back to the top.”
+- “Clarify the extraction guidance so an indirect order reference is found and the buyer is not confused with the supplier.”
 
 ## What went wrong
 
-On an indirect-layout PO the model missed an order reference in a billing sentence. On a revised supply release it chose the supplier instead of the buyer. We clarified the instructions for those fields. The order reference appeared in a later drafting run, and I confirmed the revised supply release returned the correct buyer after its fix. I kept the original four-document result of **19/20** rather than scoring the entire batch again from one retest.
+On an indirect-layout PO the local drafting model missed an order reference in a billing sentence. On a revised supply release it chose the supplier instead of the buyer. We clarified the extraction instructions for those fields. The order reference appeared in a later drafting run, and I confirmed the revised supply release returned the correct buyer after its fix. I kept the original four-document result of **19/20** rather than scoring the entire batch again from one retest.
+
+During UI work, an early weekly report was hidden behind a sidebar control and the landing layout made it difficult to scroll back to the top. I reported these issues; the report was moved below the register and the landing page was changed to normal vertical flow. The scroll fix was syntax-checked, but no browser retest is documented. A short pixel-style reveal was also implemented, but exact animation parity with the reference was not browser-verified.
 
 ## What I did
 
-I chose the problem, decided to use one register, provided the design reference and gave feedback when the page layout or scrolling was wrong. I ran the app, uploaded the sample POs, checked the drafts against the original PDFs, and tested the buyer fix. I entered and timed both workflows myself on two batches, checked the weekly panel, and verified the CSV before and after approval. I kept the scope to purchase orders and left scanned pages on manual entry for this version.
+I chose the purchase-order problem and one-register workflow, provided the design reference, and gave feedback on layout, scrolling, and extraction errors. I ran the app, uploaded sample POs, checked drafts against the source PDFs, and confirmed the buyer correction. I entered and timed both workflows myself on two batches, checked the weekly panel, and verified the CSV before and after approval. I set the scope to purchase orders and kept scanned pages on manual entry for this version. The timing and verification details are recorded in [maintenance notes](maintenance.md).
