@@ -1,4 +1,4 @@
-# Option D — Purchase orders into Excel
+# Purchase orders into Excel
 
 I chose purchase-order entry because the team already works in Excel and the result is easy to check: one row per order. I wanted to see whether drafting that row locally would save time once review and export were included.
 

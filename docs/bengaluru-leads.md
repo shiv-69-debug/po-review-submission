@@ -1,4 +1,4 @@
-# Bengaluru leads — Option D take-home
+# Bengaluru leads
 
 Ten prospects for a local tool that turns incoming customer purchase orders into Excel rows for review. The linked company pages were checked on 13 December 2026 for business activity, Bengaluru presence, and public contact routes. The workflow fit and buyer roles below are hypotheses: the sources do not establish PO volumes, document formats, Excel use, or who owns the workflow. No outreach was made.
 
