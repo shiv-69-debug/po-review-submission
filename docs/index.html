@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purchase Order Review | Browser Demo</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f5f2ea; color: #28251f; font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 1100px; margin: auto; padding: 3rem 1rem; }
+  header { text-align: center; margin-bottom: 2rem; }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); margin: .3rem 0; }
+  h2 { margin-top: 0; }
+  .eyebrow { color: #395849; font-weight: 700; letter-spacing: .14em; font-size: .8rem; }
+  section { background: #fffefa; border: 1px solid #dedacf; border-radius: 18px; padding: 1.25rem; margin-bottom: 1rem; }
+  .upload { text-align: center; padding: 2rem 1rem; border-style: dashed; }
+  button, .picker { display: inline-block; padding: .65rem 1rem; border-radius: .6rem; background: #395849; color: white; font: inherit; border: 0; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  form label { display: block; margin: .7rem 0; }
+  form input { display: block; width: 100%; padding: .55rem; background: #f5f2ea; border: 1px solid #ccc6b9; border-radius: .4rem; font: inherit; }
+  .columns { display: grid; grid-template-columns: 3fr 2fr; gap: 1rem; }
+  .columns[hidden] { display: none; }
+  iframe { width: 100%; height: 440px; border: 1px solid #dedacf; }
+  @media (max-width: 700px) { .columns { grid-template-columns: 1fr; } }
+</style>
+<main>
+  <header>
+    <div class="eyebrow">OPERATIONS WORKSPACE · BROWSER DEMO</div>
+    <h1>Purchase Order Review</h1>
+    <p>Review a purchase order, approve the row, and open the exported CSV in Excel.</p>
+    <p>This hosted preview uses a preset draft for the sample. For live Ollama extraction and weekly reporting, see the <a href="https://github.com/shiv-69-debug/po-review-submission">full app</a>.</p>
+  </header>
+  <section class="upload">
+    <h2>Open a purchase order</h2>
+    <button type="button" id="sample">Try sample PO</button>
+    <p>Or preview a PDF and fill in its fields yourself. Your file stays in this tab.</p>
+    <input type="file" id="upload" aria-label="Choose a local PDF" accept="application/pdf,.pdf">
+    <p id="upload-error" role="alert"></p>
+  </section>
+  <div id="review" class="columns" hidden>
+    <section>
+      <h2>Original PDF</h2>
+      <iframe id="preview" title="Original purchase order PDF"></iframe>
+      <p><a id="open-pdf" target="_blank" rel="noopener">Open PDF in a new tab</a></p>
+    </section>
+    <section>
+      <h2>Review and approve</h2>
+      <p id="draft-note"></p>
+      <form id="fields">
+        <label>PO Number<input name="number" required></label>
+        <label>Buyer<input name="buyer" required></label>
+        <label>Order Date<input name="date" type="date" required></label>
+        <label>Currency<input name="currency" pattern="[A-Za-z]{3}" placeholder="INR" required></label>
+        <label>Grand Total<input name="total" type="number" min="0" step="0.01" required></label>
+        <button type="submit">Approve row</button>
+      </form>
+      <p id="status" role="status"></p>
+    </section>
+  </div>
+  <section>
+    <h2>Approved register</h2>
+    <p id="count">0 approved orders in this tab.</p>
+    <button type="button" id="download" disabled>Download approved CSV</button>
+  </section>
+</main>
+<script>
+  const sampleUrl = 'https://raw.githubusercontent.com/shiv-69-debug/po-review-submission/main/samples/PO-001.pdf';
+  const fields = document.querySelector('#fields');
+  const status = document.querySelector('#status');
+  const uploadError = document.querySelector('#upload-error');
+  const download = document.querySelector('#download');
+  const approved = new Map();
+  let activeId;
+  let pdfUrl;
+  let selection = 0;
+
+  async function showDocument(blob, preset, requestId) {
+    const digest = await crypto.subtle.digest('SHA-256', await blob.arrayBuffer());
+    if (requestId !== selection) return;
+    activeId = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+    if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+    pdfUrl = URL.createObjectURL(new Blob([blob], {type: 'application/pdf'}));
+    document.querySelector('#preview').src = pdfUrl;
+    document.querySelector('#open-pdf').href = pdfUrl;
+    const values = approved.get(activeId) || preset || ['', '', '', '', ''];
+    Array.from(fields.querySelectorAll('input')).forEach((input, index) => { input.value = values[index]; });
+    document.querySelector('#draft-note').textContent = preset
+      ? 'Preset sample values. Check them against the PDF before approving.'
+      : 'Enter or check values against the PDF, then approve.';
+    status.textContent = '';
+    document.querySelector('#review').hidden = false;
+  }
+
+  document.querySelector('#sample').addEventListener('click', async () => {
+    const requestId = ++selection;
+    uploadError.textContent = '';
+    try {
+      const response = await fetch(sampleUrl);
+      if (!response.ok) throw new Error('Sample unavailable');
+      await showDocument(await response.blob(), ['PO-001', 'Sample Office Supplies Pvt. Ltd.', '2026-12-10', 'INR', '11800.00'], requestId);
+    } catch {
+      if (requestId === selection) uploadError.textContent = 'The sample could not be opened. Please try again.';
+    }
+  });
+
+  document.querySelector('#upload').addEventListener('change', async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    const requestId = ++selection;
+    uploadError.textContent = '';
+    try {
+      if (!file.name.toLowerCase().endsWith('.pdf')) throw new Error('Not a PDF');
+      await showDocument(file, null, requestId);
+    } catch {
+      if (requestId === selection) uploadError.textContent = 'This file could not be opened. Choose a PDF.';
+    }
+  });
+
+  fields.addEventListener('input', () => { status.textContent = 'Changes are a draft until approved.'; });
+  fields.addEventListener('submit', event => {
+    event.preventDefault();
+    const values = Array.from(new FormData(fields).values(), value => value.trim());
+    if (values.some(value => !value)) {
+      status.textContent = 'Fill in all five fields before approving.';
+      return;
+    }
+    values[3] = values[3].toUpperCase();
+    values[4] = Number(values[4]).toFixed(2);
+    approved.set(activeId, values);
+    status.textContent = 'Approved and saved in this tab.';
+    document.querySelector('#count').textContent = `${approved.size} approved order(s) in this tab.`;
+    download.disabled = false;
+  });
+
+  download.addEventListener('click', () => {
+    const quote = value => `"${value.replaceAll('"', '""')}"`;
+    const rows = [['PO Number', 'Buyer', 'Order Date', 'Currency', 'Grand Total'], ...approved.values()];
+    const csv = rows.map(row => row.map(value => quote(/^[=+@-]/.test(value) ? `'${value}` : value)).join(',')).join('\r\n');
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob(['\uFEFF', csv], {type: 'text/csv;charset=utf-8'}));
+    link.download = 'approved-purchase-orders.csv';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  });
+</script>
+</html>
