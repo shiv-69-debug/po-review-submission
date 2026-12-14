@@ -36,8 +36,8 @@ Shivmurti
 
 ## Unhappy-user reply and product change
 
-Draft for the buyer/supplier error observed during testing (check against the assignment's exact complaint before submitting):
+> I tried your app yesterday. It's confusing and I don't have time for another app. Why should I use this?
 
-“Thanks for flagging that the draft used the supplier as the buyer. The buyer should be the company placing the order. Please compare the two names against the PDF before approving. If this has already been approved, correct the buyer and reapprove the same PDF; the next export will contain the corrected row. I’ve clarified the extraction instructions and retested the affected layout.”
+“If this adds work to your day, there’s no reason to switch. You’d keep using Excel. The app is meant to save the typing: it drafts five fields from the PDF, you check them, and you download an approved row for Excel. Where did you get stuck yesterday? If you’re open to it, we can try one sample PO together and time the whole process, including getting the row into Excel. If it’s still slower than what you do now, stick with your current process.”
 
-Product change: define buyer as the ordering or paying organization, exclude supplier and delivery recipients, and prefer an explicit ordering statement when an agent appears in the header. For a follow-up release, show the supporting text next to the suggested buyer so the reviewer can verify it faster.
+**What I’d change:** Give the operator one clear next action at each step: upload a PO, check and approve the row, then download it for Excel. After approval, put the download button next to the confirmation. Keep batch timing below the main workflow so the owner can still see the weekly report. I’d test the revised flow with a first-time operator and measure whether they can get an approved row into Excel without help, and how long it takes compared with manual entry.
