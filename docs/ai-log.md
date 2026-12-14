@@ -1,6 +1,8 @@
 # AI log
 
-I used **an OpenAI GPT model through OpenCode on a paid plan** for development assistance. It helped me build the upload and review screens, PDF preview, local model integration, approval register, CSV export, and weekly panel. It also helped prepare sample PDFs and draft project notes. Separately, the app uses **Ollama with `qwen3.5:4b`** to draft purchase-order fields locally.
+**Development:** I used **OpenAI GPT 6.2 Sol (`gpt-6.2-sol`) through OpenCode**, on a paid plan with the reasoning setting set to **Low**. It helped me build and revise the upload and review screens, PDF preview, model integration, approval register, CSV export, and weekly report. It also helped prepare sample PDFs and draft project notes.
+
+**In the app:** I used **Qwen 3.5 4B (`qwen3.5:4b`) through Ollama**. It runs locally and drafts five fields from selectable PDF text: PO number, buyer, order date, currency, and grand total. A person must review and approve the row before it enters the register.
 
 ## Requests I made
 
